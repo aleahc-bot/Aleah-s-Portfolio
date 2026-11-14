@@ -503,6 +503,76 @@ html.calm{scroll-behavior:auto}
   .pd-media{top:0}
 }
 
+
+[hidden]{display:none!important}
+/* Case studies */
+.cases{margin-top:44px}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.case:hover{box-shadow:0 22px 44px -26px rgba(60,20,30,.35);transform:translateY(-3px)}
+.case-cover{position:relative;aspect-ratio:16/8;background:var(--surface-2);overflow:hidden;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.case-cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.case:hover .case-cover img{transform:scale(1.04)}
+.case-cover .pill{position:absolute;left:14px;top:14px}
+.case-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case-body h3{font-size:20px;letter-spacing:-.015em}
+.case-body p{color:var(--ink-2);font-size:14px}
+.case-steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.case-steps li{border-top:1px solid var(--line)}
+.case-steps button{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:center;width:100%;background:none;border:0;padding:11px 0;text-align:left;cursor:pointer;color:var(--ink);font-size:14px}
+.case-steps button:hover b{color:var(--burgundy)}
+.case-steps i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--burgundy-tint);color:var(--burgundy);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.case-steps b{font-weight:600;display:block}
+.case-steps small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.case-steps em{font-style:normal;color:var(--burgundy);font-size:12.5px;font-weight:600;white-space:nowrap}
+@media (max-width:980px){.case-grid{grid-template-columns:minmax(0,1fr)}}
+/* Testimonials */
+.quotes{margin-top:44px}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.q{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:linear-gradient(160deg,var(--burgundy-tint),var(--bg) 55%);display:flex;flex-direction:column;gap:14px;margin:0}
+.q blockquote{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.q blockquote::before{content:"“";display:block;font-family:var(--font-head);font-size:44px;line-height:.6;color:var(--burgundy);margin-bottom:6px}
+.q figcaption{font-size:13px;color:var(--muted)}
+.q figcaption b{display:block;color:var(--ink);font-size:14px}
+/* Results on project page */
+.pd-result{border-radius:12px;background:var(--burgundy-tint);padding:12px 14px;font-size:14px;color:var(--ink)}
+.pd-result b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:3px}
+/* CTA */
+.cta-big{margin-top:44px;border-radius:28px;padding:clamp(26px,4.5vw,52px);background:linear-gradient(135deg,#86223a,#5d1424);color:#fff;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta-big::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-18deg);animation:sheen 8s ease-in-out 2s infinite;pointer-events:none}
+.cta-big .eyebrow{color:#f1c9d2}
+.cta-big h2{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.035em;line-height:1.04;margin-top:10px;color:#fff;font-weight:600}
+.cta-big h2 em{font-style:italic;color:#f1c9d2;font-weight:600}
+.cta-big p{color:#f3dde2;margin-top:12px;max-width:52ch;font-size:15px}
+.cta-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn.light{background:#fff;color:var(--burgundy)}
+.btn.light:hover{background:#f7edef}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.cta-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.cta-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.cta-list li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b1e32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.cta-list small{display:block;color:#f1c9d2;font-size:12.5px}
+@media (max-width:900px){.cta-big{grid-template-columns:minmax(0,1fr)}}
+html[data-mode="dark"] .cta-big{background:linear-gradient(135deg,#5d1424,#3a0d17)}
+/* Inquiry form */
+.inq{scroll-margin-top:120px;margin-top:22px;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px);background:var(--bg);display:flex;flex-direction:column;gap:18px}
+.inq h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.025em}
+.inq>p{color:var(--ink-2);margin-top:-8px}
+.inq-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fld{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fld>span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--burgundy);outline-offset:1px;border-color:transparent}
+.needs{display:flex;flex-wrap:wrap;gap:8px}
+.need{border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);border-radius:999px;padding:9px 15px;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.need:hover{border-color:var(--burgundy);color:var(--burgundy)}
+.need[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+.inq-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.inq-foot small{color:var(--muted);font-size:13px}
+@media (max-width:640px){.inq-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.inq{scroll-margin-top:90px}}
 /* Intro */
 .intro{position:fixed;inset:0;z-index:100;overflow:hidden;background-color:var(--bg);transition:background-color .6s ease;color:var(--ink);font-family:var(--font-head);touch-action:none;overscroll-behavior:none}
 .intro[hidden]{display:none!important}
@@ -613,7 +683,7 @@ html.ilock{scroll-behavior:auto!important}
         <h1 class="headline" aria-label="Designed with intention"><span class="w" style="--i:0">Designed</span> <span class="w" style="--i:1">with</span> <span class="w ul" style="--i:2"><em>intention</em></span></h1>
         <p class="lede">I design brand identities, product labels, websites and social campaigns for health, wellness and local service businesses. I also handle the reports and client updates that keep every project on schedule.</p>
       </div>
-      <a class="btn" href="#contact" data-view="contact">Get in touch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn" href="#contact" data-view="contact" data-inq="1">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
 
     <div class="cats" role="group" aria-label="Categories">
@@ -676,10 +746,32 @@ html.ilock{scroll-behavior:auto!important}
         <div class="reel-track" id="reeltrack"></div>
       </section>
 
-      <div class="cta-band">
-        <div><h2>Have a project in mind</h2><p>Tell me about your brand and what you need next.</p></div>
-        <a class="btn" href="#contact" data-view="contact">Start a conversation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
+      <section class="cases" aria-label="Case studies">
+        <div class="reel-head"><div><span class="eyebrow">Case studies</span><h2>One brand, start to finish</h2></div><p style="color:var(--muted);font-size:14px;max-width:44ch">How single pieces come together into one consistent brand across print, web and screen.</p></div>
+        <div class="case-grid" id="casegrid"></div>
+      </section>
+
+      <section class="quotes" id="quotes" aria-label="Kind words" hidden>
+        <div class="reel-head"><div><span class="eyebrow">Kind words</span><h2>What clients say</h2></div></div>
+        <div class="q-grid" id="qgrid"></div>
+      </section>
+
+      <section class="cta-big" aria-label="Work with me">
+        <div style="position:relative;z-index:1">
+          <span class="eyebrow">Now booking new projects</span>
+          <h2>Let’s make your brand <em>impossible to ignore</em></h2>
+          <p>Design and day-to-day support from one person. Tell me what you need and you’ll hear back within one business day.</p>
+          <div class="cta-acts">
+            <a class="btn light" href="#contact" data-view="contact" data-inq="1">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn line" href="#projects" data-view="projects">See the work</a>
+          </div>
+        </div>
+        <ul class="cta-list">
+          <li><span>Brand, labels, web and social<small>One consistent look across everything</small></span></li>
+          <li><span>Reports and updates included<small>You always know where your project stands</small></span></li>
+          <li><span>Reply within one business day<small>Based in the Philippines (GMT+8)</small></span></li>
+        </ul>
+      </section>
     </section>
 
     <!-- TOOLS -->
@@ -717,6 +809,7 @@ html.ilock{scroll-behavior:auto!important}
       <dl class="pd-specs" id="lbspecs"></dl>
       <h3>About this project</h3>
       <p id="lbd"></p>
+      <div class="pd-result" id="lbr" hidden></div>
       <div class="pd-actions">
         <a class="btn" id="lblink" href="#" target="_blank" rel="noopener" hidden>Visit live site ↗</a>
         <a class="btn" id="lbask" href="#contact" data-view="contact">Request something similar</a>
@@ -760,7 +853,7 @@ html.ilock{scroll-behavior:auto!important}
           <div class="fact">
             <h3>Industries</h3>
             <div class="brands" style="margin-top:0">
-              <span class="brand" style="cursor:default">Health &amp; wellness</span><span class="brand" style="cursor:default">Home services</span><span class="brand" style="cursor:default">Marine</span><span class="brand" style="cursor:default">Real estate</span><span class="brand" style="cursor:default">Education</span><span class="brand" style="cursor:default">Arts &amp; events</span>
+              <span class="brand" style="cursor:default">Health &amp; wellness</span><span class="brand" style="cursor:default">Home services</span><span class="brand" style="cursor:default">Marine</span><span class="brand" style="cursor:default">Real estate</span><span class="brand" style="cursor:default">Education</span><span class="brand" style="cursor:default">Arts &amp; events</span><span class="brand" style="cursor:default">Travel</span>
             </div>
           </div>
         </div>
@@ -786,6 +879,23 @@ html.ilock{scroll-behavior:auto!important}
           <a class="btn ghost" href="https://www.facebook.com/aleah.cortez.39/" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
+
+      <form class="inq" id="inq" novalidate>
+        <div class="eyebrow">Start a project</div>
+        <h2>Tell me what you need</h2>
+        <p>Fill this in and press send. Your email app opens with everything written out, ready to go.</p>
+        <div class="fld"><span>What do you need?</span><div class="needs" id="needs"></div></div>
+        <div class="inq-row">
+          <label class="fld"><span>Your name</span><input name="name" autocomplete="name" placeholder="First and last name"></label>
+          <label class="fld"><span>Business or brand</span><input name="biz" autocomplete="organization" placeholder="What’s it called?"></label>
+        </div>
+        <div class="inq-row">
+          <label class="fld"><span>Timeline</span><select name="when"><option>Flexible</option><option>As soon as possible</option><option>Within 2 to 4 weeks</option><option>Within 1 to 2 months</option><option>Ongoing support</option></select></label>
+          <label class="fld"><span>Website or social link (optional)</span><input name="link" inputmode="url" placeholder="Where can I see your brand?"></label>
+        </div>
+        <label class="fld"><span>Project details</span><textarea name="msg" id="inqmsg" placeholder="A few lines about your goals, audience and anything you already have."></textarea></label>
+        <div class="inq-foot"><button class="btn" type="submit">Send inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button><small id="inqnote">Saved picks are added automatically.</small></div>
+      </form>
     </section>
   </main>
 </div>
@@ -802,12 +912,13 @@ const CATS=[
  {k:'3d',n:'3D Product Animation',d:'Product animation made in Blender.'},
  {k:'email',n:'Email & Newsletters',d:'Marketing emails built in GoHighLevel, plus newsletter design.'},
  {k:'learning',n:'Learning & Presentation',d:'Title screens and unit menus for English lessons.'},
- {k:'reports',n:'Reports & Client Communication',d:'Progress reports, campaign summaries and client emails. Email addresses are blurred for privacy.'}
+ {k:'reports',n:'VA & Client Support',d:'Virtual assistant work: progress reports, campaign summaries and client emails. Email addresses are blurred for privacy.'}
 ];
 const I=(s,fit)=>({t:'img',src:'img/'+s+'.jpg',fit});
 const V=(s,vert)=>({t:'vid',src:'vid/'+s+'.mp4',poster:'img/poster-'+s+'.jpg',vert});
 const P=[
  // Graphic
+ {id:'travel-earn',c:'graphic',t:'“Earn While You Travel” Campaign Poster',s:'Travel · Social ad',d:'Social ad inviting travelers to earn while they explore: a hand-lettered headline over three destination panels, a cut-out traveler and plane, a ribbon hook line, a four-point benefits checklist and a blush contact strip.',m:[I('travel-earn')],f:1},
  {id:'novamdk-social',c:'graphic',t:'Virtual Care Social Campaign',s:'Healthcare',d:'Four Instagram posts in a cream and gold palette: virtual visits, privacy, health goals and weight management.',m:[I('novamdk-expert'),I('novamdk-privacy'),I('novamdk-goal'),I('novamdk-willpower')],f:1},
  {id:'wellness-gold',c:'graphic',t:'Wellness Gold Series',s:'Health & wellness',d:'Gold-toned posts built around one idea each: care without a waiting room, feeling better as weight changes, and a weekly check-in.',m:[I('wellness-bettercare'),I('wellness-weight'),I('wellness-checkin')],f:1},
  {id:'prospect-social',c:'graphic',t:'Business Services Ad Series',s:'Social ads',d:'Navy and lime ads with short, punchy lines about getting clients, staying organized and growing with confidence.',m:[I('prospect-clients'),I('prospect-connect'),I('prospect-block'),I('prospect-numbers'),I('prospect-engage')]},
@@ -875,7 +986,7 @@ const P=[
  {id:'journey-west',c:'learning',t:'Story Lesson Title Screen',s:'Kids’ English course',d:'Brush lettering over an illustrated temple street.',m:[I('journey-west')]},
  // Reports
  {id:'report-progress',c:'reports',t:'Weekly Progress Report',s:'Creative team update',d:'Cover email plus a structured report: summary, purpose, workflow findings and asset issues.',m:[I('report-progress-doc','top'),I('report-progress-email','contain')],fit:'top'},
- {id:'report-fbads',c:'reports',t:'Ad Campaign Report',s:'Weeks 1 to 4',d:'Performance summary: $720 spend, 38,900 reach, 2,460 clicks and 151 conversions, with next-step recommendations.',m:[I('report-fbads','contain')],fit:'contain'},
+ {id:'report-fbads',c:'reports',t:'Ad Campaign Report',s:'Weeks 1 to 4',d:'Performance summary: $720 spend, 38,900 reach, 2,460 clicks and 151 conversions, with next-step recommendations.',r:'151 conversions from 38,900 people reached on a $720 budget, tracked and reported over four weeks.',m:[I('report-fbads','contain')],fit:'contain'},
  {id:'report-daily',c:'reports',t:'Daily Report',s:'Task tracking',d:'Completed, pending, issues and next steps in one table.',m:[I('report-daily','contain')],fit:'contain'},
  {id:'email-artforheart',c:'reports',t:'Collaboration Outreach Email',s:'Client communication',d:'Follow-up email proposing a workshop collaboration.',m:[I('email-artforheart','contain')],fit:'contain'}
 ];
@@ -895,13 +1006,21 @@ const TOOLS=[
 ];
 const LEVEL=v=>v>=9?'Expert':v>=8?'Advanced':v>=6?'Proficient':v>=4?'Intermediate':'Beginner';
 const bar=(v,anim)=>`<div class="bar" role="img" aria-label="${v} out of 10">${Array.from({length:10},(_,k)=>`<i class="${k<v?'on':''}" style="--k:${k}"></i>`).join('')}</div>`;
+// Case studies: groups of real projects for the same brand
+const CASES=[
+ {t:'A wellness clinic, from logo to live site',k:'IV therapy clinic',cover:'thumb/motionrx-board-1.jpg',d:'A calm, editorial brand for an IV therapy and wellness clinic, carried from the first logo sketches through to the finished website.',steps:[['motionrx','Brand identity','Logo directions, type, palette and mockups'],['site-motionrx','Website','Full site built on the same look']]},
+ {t:'A health kiosk launch, across every screen',k:'Virtual care brand',cover:'img/poster-kiosk-loop.jpg',pos:'50% 33%',d:'One navy-and-gold look for a virtual care brand, from the wordmark and social posts to the in-store kiosk screens and promo reels.',steps:[['novamdk-logo','Wordmark','Serif logo with a guiding star'],['novamdk-social','Social campaign','Four Instagram posts'],['kiosk-loop','Kiosk screens','Welcome loop and standby screen'],['reel-host','Promo reels','Vertical videos for social']]}
+];
+// Testimonials: add real quotes here, e.g. {q:'Quote text',n:'First name',r:'Role, industry'}. The section stays hidden while this is empty.
+const TESTI=[];
+const NEEDS=['Branding & logo','Labels & packaging','Website','Social media','Email design','Reels & video','VA support'];
 const SERVICES=[
  {t:'Brand identity',c:'branding',p:'Logos, brand boards, color and type systems, mascots and merch.',l:['Logo','Brand board','Mascot','Merch']},
  {t:'Packaging & labels',c:'packaging',p:'Vial and bottle labels for product lines, with front and back layouts.',l:['Vial labels','Product lines','Mockups']},
  {t:'Websites & landing pages',c:'web',p:'Landing pages, animated sections and full sites for service businesses.',l:['Landing pages','Animation','Local business sites']},
  {t:'Social media design',c:'graphic',p:'Post series, ads and event posters that stay on brand week after week.',l:['Instagram','Facebook ads','Posters']},
  {t:'Email & newsletters',c:'email',p:'Promotional emails with clear offers and buttons.',l:['Newsletters','Promotions']},
- {t:'Reports & admin support',c:'reports',p:'Daily and weekly progress reports, ad campaign summaries and client emails.',l:['Daily reports','Campaign reports','Client emails']}
+ {t:'Virtual assistant support',c:'reports',p:'Daily and weekly reports, client emails, social media posting, content organization, research and basic SEO checks.',l:['Reports','Client emails','Social posting','Research','SEO checks']}
 ];
 
 const $=s=>document.querySelector(s);
@@ -990,6 +1109,7 @@ function openLB(id,i=0,scroll=true){
   const specs=[['Category',cat.n],['Format',kind],['Includes',`${n} ${unit}${n>1?'s':''}`]]; if(p.tool)specs.push(['Built with',p.tool]); if(p.tag)specs.push(['Note','Concept / practice piece']);
   $('#lbspecs').innerHTML=specs.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
   $('#lbd').innerHTML=esc(p.d||(p.url?'A live website for a local service business. Open it to see the full site.':''))+(p.note?`<span class="note">${esc(p.note)}</span>`:'');
+  const RS=$('#lbr'); if(p.r){RS.hidden=false;RS.innerHTML='<b>Result</b>'+esc(p.r);} else RS.hidden=true;
   const L=$('#lblink'); if(p.url){L.hidden=false;L.href=p.url;} else L.hidden=true;
   $('#lbthumbs').innerHTML=n>1?p.m.map((m,k)=>`<button type="button" data-k="${k}" aria-label="Show item ${k+1}"><img src="${(m.t==='vid'?m.poster:m.src).replace('img/','thumb/')}" alt=""></button>`).join(''):'';
   const rel=P.filter(x=>x.c===p.c&&x!==p).slice(0,4);
@@ -1212,16 +1332,44 @@ watchVideos(document);
   const startCount=()=>{ if(document.documentElement.classList.contains('hold')){ setTimeout(startCount,300); return; } setTimeout(count,500); };
   startCount();
   // reel
-  const pick=['motionrx','luvira','wellness-gold','site-trimviews','jovirx','prospect-brand','email-skin','artroom-posters','novamdk-social','site-aquamarine','picatsso','web-stayinmotion','peptidelounge','propello'].filter(id=>byId[id]);
+  const pick=['travel-earn','motionrx','luvira','wellness-gold','site-trimviews','jovirx','prospect-brand','email-skin','artroom-posters','novamdk-social','site-aquamarine','picatsso','web-stayinmotion','peptidelounge','propello'].filter(id=>byId[id]);
   const item=id=>{const q=byId[id],m=q.m[0];return `<button class="reel-item" type="button" data-open="${id}" aria-label="Open ${esc(q.t)}"><img src="${(m.t==='vid'?m.poster:m.src).replace('img/','thumb/')}" alt="" loading="lazy" style="object-position:${q.fit==='top'?'top':'center'}"><span>${esc(q.t)}</span></button>`};
   const row=pick.map(item).join(''); $('#reeltrack').innerHTML=`<div class="reel-row">${row}${row.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div>`;
   // reveal on scroll
-  const els=[...document.querySelectorAll('#v-home .bento>.card,#v-home .reel,#v-home .cta-band')];
+  const els=[...document.querySelectorAll('#v-home .bento>.card,#v-home .reel,#v-home .case,#v-home .q,#v-home .cta-big')];
   els.forEach((e,k)=>{ e.classList.add('rv'); e.style.setProperty('--rd',(e.closest('.bento')?(k%3)*90:0)+'ms'); });
   if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
   const ob=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); ob.unobserve(en.target);} }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(e=>ob.observe(e));
   setTimeout(()=>els.forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight) e.classList.add('in'); }),50);
+})();
+
+// Case studies, testimonials and inquiry form
+(function(){
+  const cg=$('#casegrid');
+  if(cg) cg.innerHTML=CASES.map(c=>{const st=c.steps.filter(x=>byId[x[0]]);return `<article class="case"><button class="case-cover" type="button" data-open="${st[0][0]}" aria-label="Open ${esc(c.t)}"><img src="${c.cover}" alt="" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}><span class="pill">${esc(c.k)}</span></button><div class="case-body"><span class="eyebrow">Case study · ${st.length} steps</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><ol class="case-steps">${st.map((x,k)=>`<li><button type="button" data-open="${x[0]}"><i>${k+1}</i><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><em>View →</em></button></li>`).join('')}</ol></div></article>`}).join('');
+  if(TESTI.length){ $('#quotes').hidden=false; $('#qgrid').innerHTML=TESTI.map(t=>`<figure class="q"><blockquote>${esc(t.q)}</blockquote><figcaption><b>${esc(t.n)}</b>${esc(t.r||'')}</figcaption></figure>`).join(''); }
+  const nd=$('#needs'); if(nd) nd.innerHTML=NEEDS.map(n=>`<button type="button" class="need" aria-pressed="false">${esc(n)}</button>`).join('');
+  nd&&nd.addEventListener('click',e=>{const b=e.target.closest('.need'); if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
+  const f=$('#inq');
+  f&&f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=n=>(f.elements[n].value||'').trim();
+    const needs=[...nd.querySelectorAll('[aria-pressed="true"]')].map(b=>b.textContent);
+    const picks=favs.map(id=>byId[id]).filter(Boolean).map(p=>'- '+p.t);
+    const L=['Hi Aleah,','',
+      'Name: '+(v('name')||'-'),'Business: '+(v('biz')||'-'),
+      'I need: '+(needs.join(', ')||'-'),'Timeline: '+v('when'),
+      v('link')?'Link: '+v('link'):'', '', v('msg')||'(Project details)'];
+    if(picks.length)L.push('','Pieces I liked from your portfolio:',...picks);
+    const subj='New project'+(v('biz')?' – '+v('biz'):'')+(needs.length?' ('+needs.join(', ')+')':'');
+    location.href='mailto:aleahacortez@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(L.filter((x,i)=>x!==''||L[i-1]!=='').join('\n'));
+    $('#inqnote').textContent='Your email app should open now. If it doesn’t, email aleahacortez@gmail.com directly.';
+  });
+  // "Request something similar" prefills the form
+  const ask=$('#lbask'); if(ask) ask.addEventListener('click',()=>{ if(lb.p){ const m=$('#inqmsg'); if(m&&!m.value) m.value='I’d like something similar to your “'+lb.p.t+'”.\n\n'; const map={branding:0,packaging:1,web:2,graphic:3,email:4,reels:5,'3d':5,reports:6}; const k=map[lb.p.c]; if(k!=null) nd.children[k].setAttribute('aria-pressed','true'); }
+    setTimeout(()=>{const t=$('#inq'); if(t) t.scrollIntoView({behavior:isCalm()?'auto':'smooth',block:'start'});},80); });
+  document.addEventListener('click',e=>{ if(e.target.closest('[data-inq]')) setTimeout(()=>{const t=$('#inq'); if(t) t.scrollIntoView({behavior:isCalm()?'auto':'smooth',block:'start'});},80); });
 })();
 
 try{ sessionStorage.setItem('ac-intro','1'); }catch(_){}
