@@ -577,6 +577,58 @@ html[data-mode="dark"] .cta-big{background:linear-gradient(135deg,#5d1424,#3a0d1
 .inq-foot small{color:var(--muted);font-size:13px}
 @media (max-width:640px){.inq-row{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.inq{scroll-margin-top:90px}}
+
+/* Friendly hero */
+.eyebrow.hi{font-size:12px;letter-spacing:.12em}
+.eyebrow.hi span{opacity:.5;margin:0 4px}
+.hero-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-note{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-left:6px}
+.hero-note i{width:7px;height:7px;border-radius:50%;background:#2f8f5b;box-shadow:0 0 0 3px rgba(47,143,91,.18)}
+.hero-acts{animation:fadeup .8s cubic-bezier(.2,.7,.2,1) .6s both}
+html.hold .hero-acts{animation:none!important;opacity:0}
+/* Skills */
+.help{margin-top:44px}
+.help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.help-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .3s,box-shadow .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.help-card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(60,20,30,.35)}
+.help-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.help-num{width:34px;height:34px;border-radius:11px;background:var(--burgundy-tint);color:var(--burgundy);display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:14px}
+.help-tool{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.help-card h3{font-size:18px;letter-spacing:-.01em}
+.help-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.help-card li{display:flex;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.help-card li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--burgundy);margin-top:7px}
+.help-card .go{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:var(--burgundy)}
+@media (max-width:1180px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.help-grid{grid-template-columns:minmax(0,1fr)}}
+/* Floating contact button */
+.fab{position:fixed;right:calc(env(safe-area-inset-right,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fab-btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 20px 14px 16px;background:linear-gradient(135deg,#86223a,#5d1424);color:#fff;font-family:var(--font-head);font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 16px 34px -14px rgba(93,20,36,.75),0 0 0 1px rgba(255,255,255,.12) inset;transition:transform .2s,box-shadow .2s}
+.fab-btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(93,20,36,.85)}
+.fab-btn svg{width:20px;height:20px}
+.fab-btn::after{content:"";position:absolute;right:16px;top:12px;width:9px;height:9px;border-radius:50%;background:#3fbf7a;box-shadow:0 0 0 2px #7b1e32}
+.fab-btn{position:relative}
+.fab-btn[aria-expanded="true"]::after{display:none}
+.fab:not(.seen) .fab-btn{animation:fabin .6s cubic-bezier(.3,1.4,.5,1) 1.2s both}
+@keyframes fabin{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+.fab-menu{width:min(320px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -24px rgba(40,10,20,.45);padding:10px;display:flex;flex-direction:column;gap:2px;animation:drop .25s cubic-bezier(.2,.7,.2,1);transform-origin:bottom right}
+.fab-h{display:flex;align-items:center;gap:12px;padding:8px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.fab-h img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.fab-h b{display:block;font-family:var(--font-head);font-size:15px}
+.fab-h small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.fab-h small i{width:6px;height:6px;border-radius:50%;background:#2f8f5b}
+.fab-i{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.fab-i:hover{background:var(--burgundy-tint)}
+.fab-i b{display:block;font-size:14px;font-weight:600}
+.fab-i small{display:block;font-size:12px;color:var(--muted)}
+.fi{width:36px;height:36px;border-radius:11px;background:var(--burgundy-tint);color:var(--burgundy);display:grid;place-items:center;flex:none;font-weight:700;font-size:16px}
+.fi svg{width:18px;height:18px}
+.fab-i:hover .fi{background:var(--burgundy);color:#fff}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.totop{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important}
+.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 90px)!important}
+@media (max-width:640px){.fab{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}.fab-btn{padding:13px 18px 13px 14px;font-size:14.5px}.totop{right:14px!important;width:42px;height:42px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px)!important}}
+html.calm .fab-btn{animation:none}
 /* Intro */
 .intro{position:fixed;inset:0;z-index:100;overflow:hidden;background-color:var(--bg);transition:background-color .6s ease;color:var(--ink);font-family:var(--font-head);touch-action:none;overscroll-behavior:none}
 .intro[hidden]{display:none!important}
@@ -683,11 +735,12 @@ html.ilock{scroll-behavior:auto!important}
   <main class="main">
     <div class="top">
       <div>
-        <div class="eyebrow">Branding · Web · Social · GoHighLevel</div>
+        <div class="eyebrow hi">Hi, I’m Aleah <span>·</span> Creative Designer &amp; Virtual Assistant</div>
         <h1 class="headline" aria-label="Designed with intention"><span class="w" style="--i:0">Designed</span> <span class="w" style="--i:1">with</span> <span class="w ul" style="--i:2"><em>intention</em></span></h1>
         <p class="lede">I design brand identities, product labels, websites and social campaigns for health, wellness and local service businesses. I also build funnels, email campaigns and automations in GoHighLevel, and handle the reports and client updates that keep every project on schedule.</p>
+        <div class="hero-acts"><a class="btn" href="#contact" data-view="contact" data-inq="1">Hire me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="#projects" data-view="projects">See my work</a><span class="hero-note"><i></i>Replies within one business day</span></div>
       </div>
-      <a class="btn" href="#contact" data-view="contact" data-inq="1">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+
     </div>
 
     <div class="cats" role="group" aria-label="Categories">
@@ -744,6 +797,11 @@ html.ilock{scroll-behavior:auto!important}
           <div class="slot"><div class="trio"><img src="thumb/picatsso.jpg" alt=""><img src="thumb/motionrx-board-1.jpg" alt="" style="object-position:top"><img src="thumb/artroom-floral.jpg" alt=""></div></div>
         </article>
       </div>
+
+      <section class="help" aria-label="How I can help">
+        <div class="reel-head"><div><span class="eyebrow">How I can help</span><h2>Skills you can hand off to me</h2></div><p style="color:var(--muted);font-size:14px;max-width:44ch">Pick what you need. Each card opens the matching work so you can see it first.</p></div>
+        <div class="help-grid" id="helpgrid"></div>
+      </section>
 
       <section class="reel" aria-label="Selected work">
         <div class="reel-head"><div><span class="eyebrow">Selected work</span><h2>A closer look</h2></div><a class="btn ghost" href="#projects" data-view="projects">View all projects</a></div>
@@ -905,6 +963,16 @@ html.ilock{scroll-behavior:auto!important}
 </div>
 
 <div class="toast" id="toast" role="status"><span id="toastmsg"></span><button type="button" id="toastgo" hidden></button><button type="button" class="x" id="toastx" aria-label="Dismiss">✕</button></div>
+<div class="fab" id="fab">
+  <div class="fab-menu" id="fabmenu" role="menu" hidden>
+    <div class="fab-h"><img src="img/profile.jpg" alt="" width="40" height="40"><span><b>Let’s work together</b><small><i></i>Usually replies within a day</small></span></div>
+    <a role="menuitem" class="fab-i" id="fabgmail" href="#" target="_blank" rel="noopener"><span class="fi">@</span><span><b>Email me on Gmail</b><small>aleahacortez@gmail.com</small></span></a>
+    <a role="menuitem" class="fab-i" href="mailto:aleahacortez@gmail.com?subject=Project%20inquiry"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>Use my email app</b><small>Opens Mail, Outlook or similar</small></span></a>
+    <a role="menuitem" class="fab-i" id="fabcall" href="#" hidden><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>Call or WhatsApp</b><small id="fabphone"></small></span></a>
+    <a role="menuitem" class="fab-i" href="#contact" data-view="contact" data-inq="1"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM7 6H5v15h14V6h-2"/><path d="M9 12h6M9 16h4"/></svg></span><span><b>Fill out the project form</b><small>Takes about a minute</small></span></a>
+  </div>
+  <button class="fab-btn" id="fabbtn" type="button" aria-expanded="false" aria-controls="fabmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Let’s talk</span></button>
+</div>
 <button class="totop" id="totop" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 14 6-6 6 6"/></svg></button>
 <script>
 const CATS=[
@@ -1041,6 +1109,15 @@ const TESTI=[
  {q:'We are so proud to be part of your journey!',n:'The Prospect team',r:'Design & marketing agency'}
 ];
 const NEEDS=['Branding & logo','Labels & packaging','Website','GoHighLevel','Social media','Email design','Reels & video','VA support'];
+// Skills groups shown on the home page (each opens a category)
+const HELP=[
+ {t:'Websites & funnels',c:'funnels',tool:'GoHighLevel',l:['Landing pages with quote and booking forms','Thank-you pages and funnel steps','Live sites for local businesses']},
+ {t:'Email & automation',c:'ghl',tool:'GoHighLevel',l:['Branded email templates and campaigns','Workflows with tags and notifications','Leads sent straight into the pipeline']},
+ {t:'Social media content',c:'graphic',tool:'Canva · Photoshop',l:['Post series, ads and posters','On-brand visuals week after week','Social posting and content organizing']},
+ {t:'Reels & video',c:'reels',tool:'CapCut · Premiere Pro',l:['Vertical promo reels','Kiosk and screen loops','Captions and motion text']},
+ {t:'Branding & packaging',c:'branding',tool:'Illustrator · Canva',l:['Logos and brand boards','Product labels, front and back','Mascots and branded merch']},
+ {t:'Virtual assistant support',c:'reports',tool:'Google Workspace',l:['Daily and weekly reports','Client emails and follow-ups','Research and basic SEO checks']}
+];
 const SERVICES=[
  {t:'Brand identity',c:'branding',p:'Logos, brand boards, color and type systems, mascots and merch.',l:['Logo','Brand board','Mascot','Merch']},
  {t:'Packaging & labels',c:'packaging',p:'Vial and bottle labels for product lines, with front and back layouts.',l:['Vial labels','Product lines','Mockups']},
@@ -1364,7 +1441,7 @@ watchVideos(document);
   const item=id=>{const q=byId[id],m=q.m[0];return `<button class="reel-item" type="button" data-open="${id}" aria-label="Open ${esc(q.t)}"><img src="${(m.t==='vid'?m.poster:m.src).replace('img/','thumb/')}" alt="" loading="lazy" style="object-position:${q.fit==='top'?'top':'center'}"><span>${esc(q.t)}</span></button>`};
   const row=pick.map(item).join(''); $('#reeltrack').innerHTML=`<div class="reel-row">${row}${row.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div>`;
   // reveal on scroll
-  const els=[...document.querySelectorAll('#v-home .bento>.card,#v-home .reel,#v-home .case,#v-home .q,#v-home .cta-big')];
+  const els=[...document.querySelectorAll('#v-home .bento>.card,#v-home .reel,#v-home .case,#v-home .q,#v-home .cta-big,#v-home .help-head')];
   els.forEach((e,k)=>{ e.classList.add('rv'); e.style.setProperty('--rd',(e.closest('.bento')?(k%3)*90:0)+'ms'); });
   if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
   const ob=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); ob.unobserve(en.target);} }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -1398,6 +1475,21 @@ watchVideos(document);
   const ask=$('#lbask'); if(ask) ask.addEventListener('click',()=>{ if(lb.p){ const m=$('#inqmsg'); if(m&&!m.value) m.value='I’d like something similar to your “'+lb.p.t+'”.\n\n'; const map={branding:0,packaging:1,web:2,funnels:3,ghl:3,graphic:4,email:5,reels:6,'3d':6,reports:7}; const k=map[lb.p.c]; if(k!=null) nd.children[k].setAttribute('aria-pressed','true'); }
     setTimeout(()=>{const t=$('#inq'); if(t) t.scrollIntoView({behavior:isCalm()?'auto':'smooth',block:'start'});},80); });
   document.addEventListener('click',e=>{ if(e.target.closest('[data-inq]')) setTimeout(()=>{const t=$('#inq'); if(t) t.scrollIntoView({behavior:isCalm()?'auto':'smooth',block:'start'});},80); });
+})();
+
+// Skills cards + floating contact button
+(function(){
+  const PHONE=''; // e.g. '+63 9XX XXX XXXX' — the Call / WhatsApp option appears once this is filled in
+  const hg=$('#helpgrid');
+  if(hg) hg.innerHTML=HELP.map((h,k)=>`<button class="help-card" type="button" data-cat="${h.c}"><span class="help-top"><span class="help-num">${String(k+1).padStart(2,'0')}</span><span class="help-tool">${esc(h.tool)}</span></span><h3>${esc(h.t)}</h3><ul>${h.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="go">See the work →</span></button>`).join('');
+  const fab=$('#fab'), btn=$('#fabbtn'), menu=$('#fabmenu');
+  $('#fabgmail').href='https://mail.google.com/mail/?view=cm&fs=1&to=aleahacortez@gmail.com&su='+encodeURIComponent('Project inquiry')+'&body='+encodeURIComponent('Hi Aleah,\n\nI found your portfolio and would like to talk about a project.\n\n');
+  if(PHONE){ const c=$('#fabcall'); c.hidden=false; c.href='tel:'+PHONE.replace(/[^+\d]/g,''); $('#fabphone').textContent=PHONE; }
+  const set=o=>{menu.hidden=!o; btn.setAttribute('aria-expanded',o); fab.classList.add('seen');};
+  btn.addEventListener('click',e=>{e.stopPropagation(); set(menu.hidden);});
+  menu.addEventListener('click',e=>{ if(e.target.closest('a')) setTimeout(()=>set(false),50); });
+  document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('#fab')) set(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!menu.hidden){ set(false); btn.focus(); } });
 })();
 
 try{ sessionStorage.setItem('ac-intro','1'); }catch(_){}
