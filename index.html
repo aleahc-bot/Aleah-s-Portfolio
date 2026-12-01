@@ -168,6 +168,8 @@ p{margin:0}
 .tool-top .score{white-space:nowrap}
 .tool-top small{color:var(--burgundy);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .tuse{color:var(--muted);font-size:13.5px}
+.tbadge.sm{width:28px;height:28px;border-radius:8px;font-size:11px}
+#minitools .mt{grid-template-columns:auto 1fr;align-items:center}
 .score{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .score sub{font-size:13px;color:var(--muted);font-weight:500;vertical-align:baseline;letter-spacing:0}
 .tool .bar i{height:8px;border-radius:3px}
@@ -532,7 +534,9 @@ html.calm{scroll-behavior:auto}
 .q{border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;background:linear-gradient(160deg,var(--burgundy-tint),var(--bg) 55%);display:flex;flex-direction:column;gap:14px;margin:0}
 .q blockquote{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink)}
 .q blockquote::before{content:"“";display:block;font-family:var(--font-head);font-size:44px;line-height:.6;color:var(--burgundy);margin-bottom:6px}
-.q figcaption{font-size:13px;color:var(--muted)}
+.q figcaption{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:12px;margin-top:auto}
+.q-av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line-2)}
+.q-in{display:grid;place-items:center;background:var(--burgundy);color:#fff;font-family:var(--font-head);font-weight:700;font-size:17px}
 .q figcaption b{display:block;color:var(--ink);font-size:14px}
 /* Results on project page */
 .pd-result{border-radius:12px;background:var(--burgundy-tint);padding:12px 14px;font-size:14px;color:var(--ink)}
@@ -679,9 +683,9 @@ html.ilock{scroll-behavior:auto!important}
   <main class="main">
     <div class="top">
       <div>
-        <div class="eyebrow">Branding · Packaging · Web · Social</div>
+        <div class="eyebrow">Branding · Web · Social · GoHighLevel</div>
         <h1 class="headline" aria-label="Designed with intention"><span class="w" style="--i:0">Designed</span> <span class="w" style="--i:1">with</span> <span class="w ul" style="--i:2"><em>intention</em></span></h1>
-        <p class="lede">I design brand identities, product labels, websites and social campaigns for health, wellness and local service businesses. I also handle the reports and client updates that keep every project on schedule.</p>
+        <p class="lede">I design brand identities, product labels, websites and social campaigns for health, wellness and local service businesses. I also build funnels, email campaigns and automations in GoHighLevel, and handle the reports and client updates that keep every project on schedule.</p>
       </div>
       <a class="btn" href="#contact" data-view="contact" data-inq="1">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
@@ -776,7 +780,7 @@ html.ilock{scroll-behavior:auto!important}
 
     <!-- TOOLS -->
     <section class="view" id="v-tools" aria-label="Tools" hidden>
-      <div class="sec-head" style="margin-top:6px"><div><h2>Tools</h2><p>How comfortable I am in each one, on a scale of 1 to 10.</p></div></div>
+      <div class="sec-head" style="margin-top:6px"><div><h2>Tools</h2><p>The tools I design, build and work in every day.</p></div></div>
       <div class="tool-grid" id="toolgrid"></div>
     </section>
 
@@ -908,6 +912,8 @@ const CATS=[
  {k:'branding',n:'Branding & Identity',d:'Logos, brand boards, mascots and branded merch.'},
  {k:'packaging',n:'Packaging & Labels',d:'Vial labels and product lines, front and back.'},
  {k:'web',n:'Web & Landing Pages',d:'Animated website sections, landing pages and live client sites.'},
+ {k:'funnels',n:'GoHighLevel Funnels',d:'Ad funnels built and running in GoHighLevel for local service businesses: the landing page with the quote form, then the thank-you page people land on after they send it.'},
+ {k:'ghl',n:'GHL Email & Automation',d:'Work built inside GoHighLevel: email templates and campaigns, custom code blocks, automation workflows and CRM pipeline steps.'},
  {k:'reels',n:'Reels & Video',d:'Vertical promo videos for social media.'},
  {k:'3d',n:'3D Product Animation',d:'Product animation made in Blender.'},
  {k:'email',n:'Email & Newsletters',d:'Marketing emails built in GoHighLevel, plus newsletter design.'},
@@ -963,6 +969,20 @@ const P=[
  {id:'site-motionrx',c:'web',w:'stills',t:'IV Therapy & Wellness Clinic Website',s:'Full website · Costa Mesa, California',d:'Calm, editorial website for an IV therapy and wellness clinic: full-bleed lifestyle hero, featured services grid, benefits, a three-step care ritual, patient stories, press and FAQ.',url:'https://www.motionrx.co/',m:[I('site-motionrx','top'),I('motionrx-web-services','top'),I('motionrx-web-oasis','top'),I('motionrx-web-benefits','top'),I('motionrx-web-ritual','top'),I('motionrx-web-faq','top')],fit:'top',site:1,f:1},
  {id:'site-helixmeds',c:'web',w:'stills',t:'Research Peptide Brand Website',s:'E-commerce landing page',d:'Dark, product-led landing page for a research peptide brand, with a bold condensed headline and a splash-shot vial hero.',url:'https://helixmeds.com/',m:[I('site-helixmeds','top')],fit:'top',site:1},
  {id:'site-minnicks',c:'web',w:'stills',t:'Concrete Contractor Website',s:'Residential & commercial · Southwest Florida',url:'https://www.minnicksconcrete.com/',m:[I('site-minnicks','top')],fit:'top',site:1},
+ // Ad funnels
+ {id:'funnel-trimviews',c:'funnels',tool:'GoHighLevel',t:'Custom Carpentry Ad Funnel',s:'Landing + thank-you page · Southwest Florida',d:'Quote funnel for a custom carpentry company: dark hero with the quote form on the first screen, a before-and-after slideshow, a compact mobile layout, and a matching thank-you page with office hours and next steps.',url:'https://trimviews.prospecthelp.com/',m:[I('funnel-trimviews-landing','top'),I('funnel-trimviews-thankyou','top')],fit:'top',f:1},
+ {id:'funnel-underpressure',c:'funnels',tool:'GoHighLevel',t:'Paver Sealing Ad Funnel',s:'Landing + thank-you page · Southwest Florida',d:'Quote funnel for a paver cleaning and sealing company: a clear offer with warranty and trust points beside the form, then a thank-you page with a tap-to-call number and what happens next.',url:'https://underpressure.prospecthelp.com/',m:[I('funnel-underpressure-landing','top'),I('funnel-underpressure-thankyou','top')],fit:'top'},
+ {id:'funnel-vega',c:'funnels',tool:'GoHighLevel',t:'Roofing Ad Funnel',s:'Landing + thank-you page · Cape Coral',d:'Free roof inspection funnel for a family-owned roofer: the form sits beside the headline and warranty points, with a before-and-after roof slideshow below and a branded thank-you page.',url:'https://vegaroofing.prospecthelp.com/',m:[I('funnel-vega-landing','top'),I('funnel-vega-thankyou','top')],fit:'top'},
+ {id:'funnel-mckinnis',c:'funnels',tool:'GoHighLevel',t:'Roof Estimate Ad Funnel',s:'Landing + thank-you page · Fort Myers',d:'“Repair or Replace?” estimate funnel for a roofing and sheet metal company: a short form on the first screen, drone-inspection selling points, and a thank-you page that tells people when to expect a call.',url:'https://mckinnis.prospecthelp.com/',m:[I('funnel-mckinnis-landing','top'),I('funnel-mckinnis-thankyou','top')],fit:'top',f:1},
+ {id:'funnel-aaws',c:'funnels',tool:'GoHighLevel',t:'$19 Water Test Ad Funnel',s:'Landing + thank-you page · Cape Coral',d:'Low-cost offer funnel for a water treatment company: a $19 in-home water test with the booking form up front, what the test checks, and a thank-you page that confirms a text is on the way.',url:'https://aaws.prospecthelp.com/',m:[I('funnel-aaws-landing','top'),I('funnel-aaws-thankyou','top')],fit:'top'},
+ {id:'funnel-perri',c:'funnels',tool:'GoHighLevel',t:'Bathroom Remodel Ad Funnel',s:'Landing + thank-you page · Southwest Florida',d:'Design consultation funnel for a remodeling company: an editorial “Your bathroom. Reimagined.” hero with the starting price, a before-and-after pair, a 3-step survey, and a gold thank-you page.',url:'https://perribrothers.prospecthelp.com/',m:[I('funnel-perri-landing','top'),I('funnel-perri-thankyou','top')],fit:'top'},
+ {id:'ghl-funnel',c:'funnels',tool:'GoHighLevel',t:'Service Estimate Funnel (Behind the Scenes)',s:'Funnel steps in GoHighLevel Sites',d:'Inside the builder: a two-step funnel with an estimate landing page that explains the services and pricing, followed by a thank-you page, set up and published on a custom domain.',m:[I('ghl-funnel-2','contain'),I('ghl-funnel-1','contain')],fit:'contain'},
+ // GHL email & automation
+ {id:'ghl-emails',c:'ghl',t:'Email Templates in the GHL Builder',s:'Drag-and-drop editor',tool:'GoHighLevel',d:'Branded health and wellness emails built in the GoHighLevel email builder: column layouts, spacing and padding set per section, buttons and footer links, checked in both desktop and mobile preview.',m:[I('ghl-email-longevity','contain'),I('ghl-email-skin','contain'),I('ghl-email-weight','contain')],fit:'contain',f:1},
+ {id:'ghl-code',c:'ghl',t:'Custom HTML Email Blocks',s:'Code block editing',tool:'GoHighLevel',d:'Welcome email sections hand-coded in HTML inside a GoHighLevel code block, with custom fonts, colors and spacing where the drag-and-drop tools fall short.',m:[I('ghl-email-code','contain')],fit:'contain'},
+ {id:'ghl-campaigns',c:'ghl',t:'Email Campaign Setup & Sending',s:'Campaigns and sequences',tool:'GoHighLevel',d:'Creating, testing and sending email campaigns from the Marketing tab, keeping drafts and sent campaigns organized, and starting new ones from templates or sequences.',m:[I('ghl-campaigns','contain'),I('ghl-campaigns-new','contain')],fit:'contain'},
+ {id:'ghl-flow-booking',c:'ghl',t:'Calendar Booking Workflow',s:'Automation · Published',tool:'GoHighLevel',d:'Live workflow for booked strategy calls: when a contact books through the ad calendar, it adds a tag to the contact and sends two internal notifications so the team can follow up right away.',m:[I('ghl-flow-booking','contain')],fit:'contain',f:1},
+ {id:'ghl-flow-lead',c:'ghl',t:'Lead Form to Pipeline Workflow',s:'Automation · CRM',tool:'GoHighLevel',d:'Workflow for new inquiries: a submitted form sends a confirmation email and creates or updates an opportunity in the sales pipeline, so every lead lands in the CRM.',m:[I('ghl-flow-lead','contain')],fit:'contain'},
  // Reels
  {id:'reel-metabolism',c:'reels',t:'“Fix Your Metabolism” Reel',s:'Vertical video',d:'Short wellness reel with bold captions over lifestyle footage.',m:[V('reel-metabolism',1)],f:1},
  {id:'reel-location',c:'reels',t:'Clinic Kiosk Promo Reel',s:'Vertical video',d:'Promo reel showing the website on an in-store kiosk screen, in a short and a long cut.',m:[V('reel-location',1),V('reel-location-long',1)]},
@@ -991,18 +1011,18 @@ const P=[
  {id:'email-artforheart',c:'reports',t:'Collaboration Outreach Email',s:'Client communication',d:'Follow-up email proposing a workshop collaboration.',m:[I('email-artforheart','contain')],fit:'contain'}
 ];
 const TOOLS=[
- {n:'Canva',c:'#00a7b5',a:'Cv',v:9,u:'Social posts, posters and quick brand assets'},
- {n:'Google Workspace',c:'#2f8f5b',a:'Gw',v:9,u:'Reports, docs, sheets and client email'},
- {n:'CapCut',c:'#1c1416',a:'Cc',v:8,u:'Reels and short promo videos'},
- {n:'Claude',c:'#b8573a',a:'Cl',v:8,u:'Research, copy drafts and planning'},
- {n:'Adobe Photoshop',c:'#1d5fa6',a:'Ps',v:7,u:'Photo editing, mockups and composites'},
- {n:'Squarespace',c:'#2a2a2a',a:'Sq',v:7,u:'Website builds and page updates'},
- {n:'WordPress',c:'#21759b',a:'Wp',v:7,u:'Website content, pages and updates'},
- {n:'Adobe Illustrator',c:'#c96a00',a:'Ai',v:6,u:'Logos, labels and vector artwork'},
- {n:'Figma',c:'#7b4fd6',a:'Fg',v:5,u:'Website layouts and UI screens'},
- {n:'Blender',c:'#e87d0d',a:'Bl',v:4,u:'3D product lighting and animation'},
- {n:'Adobe Premiere Pro',c:'#4b2a9e',a:'Pr',v:4,u:'Video editing and simple cuts'},
- {n:'GoHighLevel',c:'#1f6feb',a:'GH',v:3,u:'Email campaigns and marketing pages'}
+ {n:'GoHighLevel',c:'#1f6feb',a:'GH',u:'Landing pages, booking pages, workflows, email campaigns and lead management'},
+ {n:'Canva',c:'#00a7b5',a:'Cv',u:'Social posts, posters and quick brand assets'},
+ {n:'Google Workspace',c:'#2f8f5b',a:'Gw',u:'Reports, docs, sheets and client email'},
+ {n:'CapCut',c:'#1c1416',a:'Cc',u:'Reels and short promo videos'},
+ {n:'Claude',c:'#b8573a',a:'Cl',u:'Research, copy drafts and planning'},
+ {n:'Adobe Photoshop',c:'#1d5fa6',a:'Ps',u:'Photo editing, mockups and composites'},
+ {n:'Squarespace',c:'#2a2a2a',a:'Sq',u:'Website builds and page updates'},
+ {n:'WordPress',c:'#21759b',a:'Wp',u:'Website content, pages and updates'},
+ {n:'Adobe Illustrator',c:'#c96a00',a:'Ai',u:'Logos, labels and vector artwork'},
+ {n:'Figma',c:'#7b4fd6',a:'Fg',u:'Website layouts and UI screens'},
+ {n:'Blender',c:'#e87d0d',a:'Bl',u:'3D product lighting and animation'},
+ {n:'Adobe Premiere Pro',c:'#4b2a9e',a:'Pr',u:'Video editing and simple cuts'}
 ];
 const LEVEL=v=>v>=9?'Expert':v>=8?'Advanced':v>=6?'Proficient':v>=4?'Intermediate':'Beginner';
 const bar=(v,anim)=>`<div class="bar" role="img" aria-label="${v} out of 10">${Array.from({length:10},(_,k)=>`<i class="${k<v?'on':''}" style="--k:${k}"></i>`).join('')}</div>`;
@@ -1012,13 +1032,21 @@ const CASES=[
  {t:'A health kiosk launch, across every screen',k:'Virtual care brand',cover:'img/poster-kiosk-loop.jpg',pos:'50% 33%',d:'One navy-and-gold look for a virtual care brand, from the wordmark and social posts to the in-store kiosk screens and promo reels.',steps:[['novamdk-logo','Wordmark','Serif logo with a guiding star'],['novamdk-social','Social campaign','Four Instagram posts'],['kiosk-loop','Kiosk screens','Welcome loop and standby screen'],['reel-host','Promo reels','Vertical videos for social']]}
 ];
 // Testimonials: add real quotes here, e.g. {q:'Quote text',n:'First name',r:'Role, industry'}. The section stays hidden while this is empty.
-const TESTI=[];
-const NEEDS=['Branding & logo','Labels & packaging','Website','Social media','Email design','Reels & video','VA support'];
+const TESTI=[
+ {q:'You are a professional web designer 💯 We’re so lucky to have you at Prospect',n:'Lafe Flynn',r:'Creative Director',img:'img/q-lafe.jpg'},
+ {q:'I am truly beyond impressed. Absolutely fantastic job!',n:'Bailey',r:'Founder, Prospect',img:'img/q-bailey.jpg'},
+ {q:'Highly teachable… You excel in your creative niche and show flexibility in handling tasks beyond your primary strengths. A reliable and valued team member.',n:'Crismill',r:'Virtual Assistant / Social Media Manager'},
+ {q:'Easy to work with! Understands the point of the task.',n:'Gen',r:'Creative / Social Media Manager',img:'img/q-gen.jpg'},
+ {q:'Aleah did a good job maintaining the company’s trademark, straightforward contents.',n:'Sitie',r:'Architect'},
+ {q:'We are so proud to be part of your journey!',n:'The Prospect team',r:'Design & marketing agency'}
+];
+const NEEDS=['Branding & logo','Labels & packaging','Website','GoHighLevel','Social media','Email design','Reels & video','VA support'];
 const SERVICES=[
  {t:'Brand identity',c:'branding',p:'Logos, brand boards, color and type systems, mascots and merch.',l:['Logo','Brand board','Mascot','Merch']},
  {t:'Packaging & labels',c:'packaging',p:'Vial and bottle labels for product lines, with front and back layouts.',l:['Vial labels','Product lines','Mockups']},
  {t:'Websites & landing pages',c:'web',p:'Landing pages, animated sections and full sites for service businesses.',l:['Landing pages','Animation','Local business sites']},
  {t:'Social media design',c:'graphic',p:'Post series, ads and event posters that stay on brand week after week.',l:['Instagram','Facebook ads','Posters']},
+ {t:'GoHighLevel',c:'funnels',p:'Funnels, email campaigns, automation workflows and pipeline setup in GoHighLevel for service businesses.',l:['Landing pages','Booking pages','Workflows','Email campaigns','Lead management']},
  {t:'Email & newsletters',c:'email',p:'Promotional emails with clear offers and buttons.',l:['Newsletters','Promotions']},
  {t:'Virtual assistant support',c:'reports',p:'Daily and weekly reports, client emails, social media posting, content organization, research and basic SEO checks.',l:['Reports','Client emails','Social posting','Research','SEO checks']}
 ];
@@ -1143,9 +1171,9 @@ function stepProject(d){ const l=curList(); const k=l.indexOf(lb.p); openLB(l[(k
 
 // Build static bits
 function renderTools(){
-  $('#toolgrid').innerHTML=TOOLS.map(t=>`<div class="tool"><div class="tool-top"><span class="tbadge" style="background:${t.c}">${t.a}</span><div><b>${t.n}</b><small>${LEVEL(t.v)}</small></div><div class="score">${t.v}<sub>/10</sub></div></div>${bar(t.v)}<p class="tuse">${t.u}</p></div>`).join('');
+  $('#toolgrid').innerHTML=TOOLS.map(t=>`<div class="tool"><div class="tool-top"><span class="tbadge" style="background:${t.c}">${t.a}</span><div><b>${t.n}</b></div></div><p class="tuse">${t.u}</p></div>`).join('');
 }
-$('#minitools').innerHTML=TOOLS.slice(0,4).map(t=>`<div class="mt"><b>${t.n}</b><span>${t.v}/10</span>${bar(t.v)}</div>`).join('');
+$('#minitools').innerHTML=TOOLS.slice(0,4).map(t=>`<div class="mt"><span class="tbadge sm" style="background:${t.c}">${t.a}</span><b>${t.n}</b></div>`).join('');
 $('#toolsmore').textContent=`+${TOOLS.length-4} more →`;
 $('#svclist').innerHTML=SERVICES.slice(0,3).map(s=>`<li><span class="svc-ic"><i></i>${s.t}</span></li>`).join('')+`<li><span style="color:var(--burgundy);font-weight:600;font-size:13px">+${SERVICES.length-3} more</span></li>`;
 $('#svcgrid').innerHTML=SERVICES.map(s=>`<div class="svc"><h3>${s.t}</h3><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="see" type="button" data-cat="${s.c}">See ${CATS.find(c=>c.k===s.c).n} work →</button></div>`).join('');
@@ -1332,7 +1360,7 @@ watchVideos(document);
   const startCount=()=>{ if(document.documentElement.classList.contains('hold')){ setTimeout(startCount,300); return; } setTimeout(count,500); };
   startCount();
   // reel
-  const pick=['travel-earn','motionrx','luvira','wellness-gold','site-trimviews','jovirx','prospect-brand','email-skin','artroom-posters','novamdk-social','site-aquamarine','picatsso','web-stayinmotion','peptidelounge','propello'].filter(id=>byId[id]);
+  const pick=['ghl-emails','travel-earn','motionrx','luvira','wellness-gold','site-trimviews','jovirx','prospect-brand','email-skin','artroom-posters','novamdk-social','site-aquamarine','picatsso','web-stayinmotion','peptidelounge','propello'].filter(id=>byId[id]);
   const item=id=>{const q=byId[id],m=q.m[0];return `<button class="reel-item" type="button" data-open="${id}" aria-label="Open ${esc(q.t)}"><img src="${(m.t==='vid'?m.poster:m.src).replace('img/','thumb/')}" alt="" loading="lazy" style="object-position:${q.fit==='top'?'top':'center'}"><span>${esc(q.t)}</span></button>`};
   const row=pick.map(item).join(''); $('#reeltrack').innerHTML=`<div class="reel-row">${row}${row.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div>`;
   // reveal on scroll
@@ -1348,7 +1376,7 @@ watchVideos(document);
 (function(){
   const cg=$('#casegrid');
   if(cg) cg.innerHTML=CASES.map(c=>{const st=c.steps.filter(x=>byId[x[0]]);return `<article class="case"><button class="case-cover" type="button" data-open="${st[0][0]}" aria-label="Open ${esc(c.t)}"><img src="${c.cover}" alt="" loading="lazy"${c.pos?` style="object-position:${c.pos}"`:''}><span class="pill">${esc(c.k)}</span></button><div class="case-body"><span class="eyebrow">Case study · ${st.length} steps</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><ol class="case-steps">${st.map((x,k)=>`<li><button type="button" data-open="${x[0]}"><i>${k+1}</i><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><em>View →</em></button></li>`).join('')}</ol></div></article>`}).join('');
-  if(TESTI.length){ $('#quotes').hidden=false; $('#qgrid').innerHTML=TESTI.map(t=>`<figure class="q"><blockquote>${esc(t.q)}</blockquote><figcaption><b>${esc(t.n)}</b>${esc(t.r||'')}</figcaption></figure>`).join(''); }
+  if(TESTI.length){ $('#quotes').hidden=false; $('#qgrid').innerHTML=TESTI.map(t=>`<figure class="q"><blockquote>${esc(t.q)}</blockquote><figcaption>${t.img?`<img class="q-av" src="${t.img}" alt="" width="44" height="44" loading="lazy">`:`<span class="q-av q-in" aria-hidden="true">${esc(t.n.replace(/^The /,'').charAt(0))}</span>`}<span><b>${esc(t.n)}</b>${esc(t.r||'')}</span></figcaption></figure>`).join(''); }
   const nd=$('#needs'); if(nd) nd.innerHTML=NEEDS.map(n=>`<button type="button" class="need" aria-pressed="false">${esc(n)}</button>`).join('');
   nd&&nd.addEventListener('click',e=>{const b=e.target.closest('.need'); if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
   const f=$('#inq');
@@ -1367,7 +1395,7 @@ watchVideos(document);
     $('#inqnote').textContent='Your email app should open now. If it doesn’t, email aleahacortez@gmail.com directly.';
   });
   // "Request something similar" prefills the form
-  const ask=$('#lbask'); if(ask) ask.addEventListener('click',()=>{ if(lb.p){ const m=$('#inqmsg'); if(m&&!m.value) m.value='I’d like something similar to your “'+lb.p.t+'”.\n\n'; const map={branding:0,packaging:1,web:2,graphic:3,email:4,reels:5,'3d':5,reports:6}; const k=map[lb.p.c]; if(k!=null) nd.children[k].setAttribute('aria-pressed','true'); }
+  const ask=$('#lbask'); if(ask) ask.addEventListener('click',()=>{ if(lb.p){ const m=$('#inqmsg'); if(m&&!m.value) m.value='I’d like something similar to your “'+lb.p.t+'”.\n\n'; const map={branding:0,packaging:1,web:2,funnels:3,ghl:3,graphic:4,email:5,reels:6,'3d':6,reports:7}; const k=map[lb.p.c]; if(k!=null) nd.children[k].setAttribute('aria-pressed','true'); }
     setTimeout(()=>{const t=$('#inq'); if(t) t.scrollIntoView({behavior:isCalm()?'auto':'smooth',block:'start'});},80); });
   document.addEventListener('click',e=>{ if(e.target.closest('[data-inq]')) setTimeout(()=>{const t=$('#inq'); if(t) t.scrollIntoView({behavior:isCalm()?'auto':'smooth',block:'start'});},80); });
 })();
