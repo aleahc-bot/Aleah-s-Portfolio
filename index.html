@@ -169,6 +169,8 @@ p{margin:0}
 .tool-top small{color:var(--burgundy);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .tuse{color:var(--muted);font-size:13.5px}
 .tbadge.sm{width:28px;height:28px;border-radius:8px;font-size:11px}
+.tbadge.logo{background:#fff;border:1px solid var(--line);overflow:hidden;padding:0}
+.tbadge.logo img{width:100%;height:100%;object-fit:contain;display:block}
 #minitools .mt{grid-template-columns:auto 1fr;align-items:center}
 .score{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .score sub{font-size:13px;color:var(--muted);font-weight:500;vertical-align:baseline;letter-spacing:0}
@@ -1079,18 +1081,18 @@ const P=[
  {id:'email-artforheart',c:'reports',t:'Collaboration Outreach Email',s:'Client communication',d:'Follow-up email proposing a workshop collaboration.',m:[I('email-artforheart','contain')],fit:'contain'}
 ];
 const TOOLS=[
- {n:'GoHighLevel',c:'#1f6feb',a:'GH',u:'Landing pages, booking pages, workflows, email campaigns and lead management'},
- {n:'Canva',c:'#00a7b5',a:'Cv',u:'Social posts, posters and quick brand assets'},
- {n:'Google Workspace',c:'#2f8f5b',a:'Gw',u:'Reports, docs, sheets and client email'},
- {n:'CapCut',c:'#1c1416',a:'Cc',u:'Reels and short promo videos'},
- {n:'Claude',c:'#b8573a',a:'Cl',u:'Research, copy drafts and planning'},
- {n:'Adobe Photoshop',c:'#1d5fa6',a:'Ps',u:'Photo editing, mockups and composites'},
- {n:'Squarespace',c:'#2a2a2a',a:'Sq',u:'Website builds and page updates'},
- {n:'WordPress',c:'#21759b',a:'Wp',u:'Website content, pages and updates'},
- {n:'Adobe Illustrator',c:'#c96a00',a:'Ai',u:'Logos, labels and vector artwork'},
- {n:'Figma',c:'#7b4fd6',a:'Fg',u:'Website layouts and UI screens'},
- {n:'Blender',c:'#e87d0d',a:'Bl',u:'3D product lighting and animation'},
- {n:'Adobe Premiere Pro',c:'#4b2a9e',a:'Pr',u:'Video editing and simple cuts'}
+ {n:'GoHighLevel',logo:'img/logo/ghl.png',c:'#1f6feb',a:'GH',u:'Landing pages, booking pages, workflows, email campaigns and lead management'},
+ {n:'Canva',logo:'img/logo/canva.png',c:'#00a7b5',a:'Cv',u:'Social posts, posters and quick brand assets'},
+ {n:'Google Workspace',logo:'img/logo/gworkspace.png',c:'#2f8f5b',a:'Gw',u:'Reports, docs, sheets and client email'},
+ {n:'CapCut',logo:'img/logo/capcut.png',c:'#1c1416',a:'Cc',u:'Reels and short promo videos'},
+ {n:'Claude',logo:'img/logo/claude.png',c:'#b8573a',a:'Cl',u:'Research, copy drafts and planning'},
+ {n:'Adobe Photoshop',logo:'img/logo/photoshop.png',c:'#1d5fa6',a:'Ps',u:'Photo editing, mockups and composites'},
+ {n:'Squarespace',logo:'img/logo/squarespace.png',c:'#2a2a2a',a:'Sq',u:'Website builds and page updates'},
+ {n:'WordPress',logo:'img/logo/wordpress.png',c:'#21759b',a:'Wp',u:'Website content, pages and updates'},
+ {n:'Adobe Illustrator',logo:'img/logo/illustrator.png',c:'#c96a00',a:'Ai',u:'Logos, labels and vector artwork'},
+ {n:'Figma',logo:'img/logo/figma.png',c:'#7b4fd6',a:'Fg',u:'Website layouts and UI screens'},
+ {n:'Blender',logo:'img/logo/blender.png',c:'#e87d0d',a:'Bl',u:'3D product lighting and animation'},
+ {n:'Adobe Premiere Pro',logo:'img/logo/premiere.png',c:'#4b2a9e',a:'Pr',u:'Video editing and simple cuts'}
 ];
 const LEVEL=v=>v>=9?'Expert':v>=8?'Advanced':v>=6?'Proficient':v>=4?'Intermediate':'Beginner';
 const bar=(v,anim)=>`<div class="bar" role="img" aria-label="${v} out of 10">${Array.from({length:10},(_,k)=>`<i class="${k<v?'on':''}" style="--k:${k}"></i>`).join('')}</div>`;
@@ -1248,9 +1250,9 @@ function stepProject(d){ const l=curList(); const k=l.indexOf(lb.p); openLB(l[(k
 
 // Build static bits
 function renderTools(){
-  $('#toolgrid').innerHTML=TOOLS.map(t=>`<div class="tool"><div class="tool-top"><span class="tbadge" style="background:${t.c}">${t.a}</span><div><b>${t.n}</b></div></div><p class="tuse">${t.u}</p></div>`).join('');
+  $('#toolgrid').innerHTML=TOOLS.map(t=>`<div class="tool"><div class="tool-top">${t.logo?`<span class="tbadge logo"><img src="${t.logo}" alt="" width="44" height="44" loading="lazy"></span>`:`<span class="tbadge" style="background:${t.c}">${t.a}</span>`}<div><b>${t.n}</b></div></div><p class="tuse">${t.u}</p></div>`).join('');
 }
-$('#minitools').innerHTML=TOOLS.slice(0,4).map(t=>`<div class="mt"><span class="tbadge sm" style="background:${t.c}">${t.a}</span><b>${t.n}</b></div>`).join('');
+$('#minitools').innerHTML=TOOLS.slice(0,4).map(t=>`<div class="mt">${t.logo?`<span class="tbadge sm logo"><img src="${t.logo}" alt="" width="44" height="44" loading="lazy"></span>`:`<span class="tbadge sm" style="background:${t.c}">${t.a}</span>`}<b>${t.n}</b></div>`).join('');
 $('#toolsmore').textContent=`+${TOOLS.length-4} more →`;
 $('#svclist').innerHTML=SERVICES.slice(0,3).map(s=>`<li><span class="svc-ic"><i></i>${s.t}</span></li>`).join('')+`<li><span style="color:var(--burgundy);font-weight:600;font-size:13px">+${SERVICES.length-3} more</span></li>`;
 $('#svcgrid').innerHTML=SERVICES.map(s=>`<div class="svc"><h3>${s.t}</h3><p>${s.p}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="see" type="button" data-cat="${s.c}">See ${CATS.find(c=>c.k===s.c).n} work →</button></div>`).join('');
